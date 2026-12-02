@@ -15,7 +15,7 @@ A small menu bar app to configure a HyperX SoloCast microphone on macOS. HyperX'
 - **Compressor**: on/off, threshold, makeup gain, live gain-reduction readout.
 - **Presets**: Flat, Voice, Voiceover, Podcast and Call set the gate, EQ and compressor in one click.
 - **Gain lock**: the lock next to the gain slider undoes gain changes made by Zoom, Discord, browsers or System Settings.
-- **Mute hotkey**: ⌥⌘M mutes and unmutes from any app.
+- **Mute shortcut**: ⌥⌘M mutes and unmutes from any app. Click the shortcut at the bottom of the panel to record a different one, or clear it to turn it off. It uses [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts), which warns when a shortcut is already taken.
 - **Open at login**: checkbox at the bottom of the panel.
 
 Settings are saved between launches. The meters only redraw while the panel is open, so the app uses almost no CPU in the background.
@@ -84,7 +84,7 @@ Devices that do not expose gain or mute to macOS will show those controls withou
 
 - LED and other NGENUITY-only options are not supported. They use an undocumented USB protocol.
 - Compressor ratio, attack and release are fixed. Presets are built in; you cannot save your own yet.
-- If another app already uses ⌥⌘M, the mute hotkey does not work.
+- ⌥⌘M is also "Minimize All" in many apps, and the mute shortcut takes it over while SoloCast runs. Record another shortcut if you use it.
 - macOS may ask for microphone access again after each rebuild.
 - Changing the sample rate interrupts audio for about a second.
 - Not tested for long recordings; listen for clicks or drift before relying on it.

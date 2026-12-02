@@ -6,7 +6,14 @@ cd "$(dirname "$0")"
 swift build -c release --product SoloCast
 mkdir -p SoloCast.app/Contents/MacOS SoloCast.app/Contents/Resources
 cp AppIcon.icns SoloCast.app/Contents/Resources/
-cp "$(swift build -c release --show-bin-path)/SoloCast" SoloCast.app/Contents/MacOS/SoloCast
+BIN="$(swift build -c release --show-bin-path)"
+cp "$BIN/SoloCast" SoloCast.app/Contents/MacOS/SoloCast
+# Packages' resource bundles (KeyboardShortcuts' localized strings); the app crashes on opening the panel without them.
+for bundle in "$BIN"/*.bundle; do
+    [ -e "$bundle" ] || continue
+    rm -rf "SoloCast.app/Contents/Resources/$(basename "$bundle")"
+    cp -R "$bundle" SoloCast.app/Contents/Resources/
+done
 cat > SoloCast.app/Contents/Info.plist <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
