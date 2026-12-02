@@ -72,7 +72,7 @@ Without BlackHole the app still works as a meter and for gain, mute and sample r
 | HyperX QuadCast, QuadCast S, QuadCast 2, DuoCast | Not detected as is. See below. |
 | Other USB microphones | Not detected as is. See below. |
 
-The app finds the mic by looking for "SoloCast" in the device name. Nothing else in it is specific to that model: it only uses standard macOS audio controls. To try another USB microphone, change the name in this line of `SoloCast.swift` and rebuild:
+The app finds the mic by looking for "SoloCast" in the device name. Nothing else in it is specific to that model: it only uses standard macOS audio controls. To try another USB microphone, change the name in this line of `Sources/SoloCast/SoloCast.swift` and rebuild:
 
 ```swift
 let found = findDevice(named: "SoloCast")
@@ -95,4 +95,4 @@ Devices that do not expose gain or mute to macOS will show those controls withou
 - Audio runs through `AVAudioEngine`: microphone, EQ, Apple's dynamics processor (its expander is the gate), then the output.
 - `AVAudioEngine` cannot use two different devices for input and output, so the app joins the mic and BlackHole into one private aggregate device. It is hidden from other apps and removed when the app quits.
 
-Everything is in one file, `SoloCast.swift`. `build.sh` compiles it into `SoloCast.app`. The icon is drawn by `make-icon.swift`; run `swift make-icon.swift` to regenerate `AppIcon.icns` after changing it.
+The app's code is in one file, `Sources/SoloCast/SoloCast.swift`, built as a Swift package so it can use other packages. `build.sh` runs `swift build` and wraps the result in `SoloCast.app`. The icon is drawn by `make-icon.swift`; run `swift make-icon.swift` to regenerate `AppIcon.icns` after changing it.

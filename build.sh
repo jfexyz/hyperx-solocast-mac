@@ -2,10 +2,11 @@
 # Builds SoloCast.app next to this script, then runs the self-check against the mic.
 set -e
 cd "$(dirname "$0")"
+# Package.swift sets macOS 13 as the deployment target, so the app also launches on older systems than the build Mac.
+swift build -c release --product SoloCast
 mkdir -p SoloCast.app/Contents/MacOS SoloCast.app/Contents/Resources
 cp AppIcon.icns SoloCast.app/Contents/Resources/
-# Explicit target: swiftc's default deployment version came out newer than the running OS, so the app refused to launch.
-swiftc -O -parse-as-library -target "$(uname -m)-apple-macos13.0" SoloCast.swift -o SoloCast.app/Contents/MacOS/SoloCast
+cp "$(swift build -c release --show-bin-path)/SoloCast" SoloCast.app/Contents/MacOS/SoloCast
 cat > SoloCast.app/Contents/Info.plist <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
