@@ -577,6 +577,16 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { _ in
             panelVisible = Self.panelIsVisible()
         }
+        // The shortcut recorder is the panel's only control that takes keyboard focus, so AppKit focuses it
+        // whenever the panel opens, which starts a recording. Take the focus back once AppKit has given it.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { notification in
+            guard let window = notification.object as? NSWindow else { return }
+            DispatchQueue.main.async {
+                if let editor = window.firstResponder as? NSTextView, editor.delegate is KeyboardShortcuts.RecorderCocoa {
+                    window.makeFirstResponder(nil)
+                }
+            }
+        }
     }
 
     @State private var panelVisible = false
