@@ -515,6 +515,21 @@ struct Fader: View {
     }
 }
 
+/// Gives the panel's window the dark appearance. `.preferredColorScheme(.dark)` only reaches SwiftUI's own views;
+/// AppKit controls (the shortcut recorder, the sample-rate menu, the checkbox, the Quit button) follow the window,
+/// and in light mode drew dark text on the panel's dark background.
+struct DarkWindow: NSViewRepresentable {
+    final class AppearanceView: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            window?.appearance = NSAppearance(named: .darkAqua)
+        }
+    }
+
+    func makeNSView(context: Context) -> NSView { AppearanceView() }
+    func updateNSView(_ nsView: NSView, context: Context) {}
+}
+
 struct ContentView: View {
     @ObservedObject var mic: Mic
     @ObservedObject var processor: Processor
@@ -573,6 +588,7 @@ struct ContentView: View {
         .background(LinearGradient(colors: [Color(red: 0.11, green: 0.11, blue: 0.14), Color(red: 0.05, green: 0.05, blue: 0.07)],
                                    startPoint: .top, endPoint: .bottom))
         .preferredColorScheme(.dark)
+        .background(DarkWindow())
         .onAppear { panelVisible = Self.panelIsVisible() }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { _ in
             panelVisible = Self.panelIsVisible()
